@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mivaansh & Associates | Financial Services</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1B2A47; /* Deep Navy Blue */
+            --accent-color: #D4AF37; /* Premium Gold */
+            --text-dark: #333333;
+            --text-light: #F8F9FA;
+            --bg-light: #F4F6F9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--text-light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: var(--text-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-color);
+            margin-left: 2rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(27, 42, 71, 0.9), rgba(27, 42, 71, 0.9)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            color: var(--accent-color);
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #f5cb42;
+            transform: translateY(-2px);
+        }
+
+        /* --- Services Section --- */
+        .services {
+            padding: 5rem 5%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent-color);
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            text-align: left;
+        }
+
+        .service-card li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* --- Contact Section --- */
+        .contact {
+            padding: 5rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4rem;
+            background-color: white;
+        }
+
+        .contact-info, .contact-form-container {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .info-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .info-item strong {
+            color: var(--primary-color);
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        .contact-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .address-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .address-link:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            background-color: var(--primary-color);
+            padding: 3rem;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .contact-form h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, .form-group textarea {
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background-color: rgba(255,255,255,0.15);
+        }
+
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        button[type="submit"] {
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .contact { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">MIVAANSH & ASSOCIATES</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Expert Financial Services</h1>
+        <p>Comprehensive registration, taxation, and compliance solutions for your business in Karnal and beyond.</p>
+        <a href="#contact" class="btn">Get a Consultation</a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <h3>Corporate & Firm Filings</h3>
+                <ul>
+                    <li>Company ROC/MCA Filings</li>
+                    <li>Partnership Firm Registration</li>
+                    <li>Society Registration</li>
+                    <li>Udyam Registration</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Taxation & Licensing</h3>
+                <ul>
+                    <li>GST Registration & Filing</li>
+                    <li>ITR (Income Tax Returns)</li>
+                    <li>FSSAI (Food License)</li>
+                    <li>Shop Establishment Act</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Certifications & Support</h3>
+                <ul>
+                    <li>DSC Services</li>
+                    <li>Trade Mark Registration</li>
+                    <li>Import/Export Code</li>
+                    <li>Loan Services & Agreements</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="contact" id="contact">
+        <div class="contact-info">
+            <h2>Get In Touch</h2>
+            <p>Ready to streamline your financial compliance? Reach out to us today to schedule a consultation or ask a question.</p>
+            
+            <div class="info-item">
+                <strong>Call Us:</strong> 
+                <div>
+                    <a href="tel:01844526746" class="contact-link">0184 452 6746</a> <span style="font-size: 0.9em; color: #666;">(Landline)</span><br>
+                    <a href="tel:+919817628124" class="contact-link">+91 9817628124</a> <span style="font-size: 0.9em; color: #666;">(Mobile)</span>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <strong>WhatsApp:</strong> 
+                <a href="https://wa.me/919817628124?text=Hello%20Mivaansh%20%26%20Associates,%20I%20am%20interested%20in%20your%20services." target="_blank" class="contact-link" style="color: #25D366; border-bottom-color: #25D366;">
+                    Message us on WhatsApp
+                </a>
+            </div>
+
+            <div class="info-item">
+                <strong>Email Us:</strong> 
+                <a href="mailto:mivaansh.associates@gmail.com?subject=Inquiry%20for%20Financial%20Services&body=Hello%20Team%20Mivaansh%20%26%20Associates,%0D%0A%0D%0AI%20am%20reaching%20out%20to%20inquire%20about%20your%20services.%20Please%20let%20me%20know%20when%20we%20can%20connect.%0D%0A%0D%0AThank%20you!" class="contact-link">mivaansh.associates@gmail.com</a>
+            </div>
+
+            <div class="info-item" style="flex-direction: column;">
+                <div>
+                    <strong>Visit Us:</strong> 
+                    <a href="https://share.google/3YtoKKy1KSrO9UCqr" target="_blank" class="address-link">
+                        Shop No.86, Opposite Sawan Home Decor,<br>Dyal Singh Colony,<br>Karnal 132001, Haryana
+                    </a>
+                </div>
+                <!-- Embedded Google Map -->
+                <iframe 
+                    src="https://maps.google.com/maps?q=Mivaansh%20%26%20Associates,%20Karnal&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="250" 
+                    style="border:0; border-radius: 8px; margin-top: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="contact-form-container">
+            <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <h3>Send a Message</h3>
+                
+                <!-- Web3Forms Required Hidden Inputs -->
+                <input type="hidden" name="access_key" value="9aee1c72-8d7f-47ae-b582-0aa89e4bd120">
+                <input type="hidden" name="redirect" value="https://mivaanshandassociates.com/thank-you.html">
+                <input type="hidden" name="subject" value="New Inquiry from Mivaansh & Associates Website">
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="John Doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Your mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="service">Service Required</label>
+                    <input type="text" id="service" name="service" placeholder="E.g. GST Filing, Company Registration">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" placeholder="How can we help you?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Inquiry</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mivaansh & Associates. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
